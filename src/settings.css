@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #eff4f3; color: #173a43; font: 16px/1.5 'Segoe UI', sans-serif }
+main { width: min(740px, 94%); margin: 0 auto; padding: 4vh 0 }
+header { display: flex; align-items: center; gap: 10px; font-weight: 650; margin: 0 4px 20px }
+.logo { display: grid; place-items: center; background: #185c5b; color: #ffdd94; border-radius: 10px; width: 34px; height: 34px; font-size: 24px }
+section { overflow: hidden; border: 1px solid #d7e3e1; border-radius: 22px; background: white; box-shadow: 0 10px 32px #234e5610 }
+svg { display: block; width: 100%; height: clamp(84px, 15vw, 132px) }
+form { padding: 26px 36px 16px }
+h1 { font-size: clamp(24px,4vw,32px); letter-spacing: -.03em; line-height: 1.25; margin: 0 }
+p, footer { color: #516970 }
+p { margin: 6px 0 24px }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(4,minmax(0,1fr)) }
+label { font-size: 14px; font-weight: 600 }
+input, button { border-radius: 10px; padding: 11px; font: inherit; width: 100%; min-width: 0 }
+input { display: block; color: inherit; background: #f8fbfa; border: 1px solid #b8cecd; margin-top: 6px; font-size: 17px }
+input[aria-invalid] { border-color: #af3523 }
+:focus-visible { outline: 3px solid #378597; outline-offset: 2px }
+.track, .legend { display: flex; gap: 3px }
+.track { margin: 24px 0 10px; border-radius: 6px; overflow: hidden }
+i { height: 10px; flex-basis: 0 }
+i, span::before { background: #ecb05b }
+i:nth-child(2), span:nth-child(2)::before { background: #459d98 }
+i:last-child, span:last-child::before { background: #496394 }
+.legend { justify-content: space-between; flex-wrap: wrap; font-size: 14px }
+.legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50% }
+button { background: #115d59; color: white; font-weight: 600; border: none; cursor: pointer; margin-top: 26px }
+button:hover { background: #0b4948 }
+#status { color: #176953; min-height: 25px; text-align: center; padding-top: 6px; font-size: 14px }
+#status.error { color: #a52f1c }
+footer { font-size: 14px; text-align: center; margin-top: 16px }
+@media(max-width: 700px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  form { padding: 20px 16px 12px }
+  .legend { gap: 6px 12px }
+  main { padding: 16px 0 }
+}
