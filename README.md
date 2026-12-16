@@ -13,3 +13,8 @@ LMS — вебпланувальник дня для телефона й ПК. �
 - [Проєктне бачення](docs/02-vision-document.docx)
 - [Специфікація продукту v0.1](docs/03-specification-v0.1.docx)
 - [Склад команди](docs/04-team.docx)
+
+## Вимоги
+
+- [Специфікація вимог (SRS)](docs/SRS.docx)
+- User stories — у розділі [Issues](../../issues) з міткою `user-story`
