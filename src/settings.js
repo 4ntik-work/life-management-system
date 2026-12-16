@@ -10,8 +10,12 @@ function notify(text, error = false) {
   statusBox.textContent = text;
 }
 
+function readTimes() {
+  return fields.map(input => input.value);
+}
+
 function preview() {
-  const times = fields.map(input => input.value);
+  const times = readTimes();
   timeline.hidden = Boolean(dayBoundaries.validate(times));
   if (timeline.hidden) return;
   const minutes = times.map(time => {
@@ -38,7 +42,7 @@ form.addEventListener('input', () => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   try {
-    const error = dayBoundaries.save(fields.map(input => input.value));
+    const error = dayBoundaries.save(readTimes());
     if (error) {
       const input = fields[error.index];
       input.setAttribute('aria-invalid', 'true');
