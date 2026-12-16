@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Межі частин доби · LMS</title>
+  <link rel="stylesheet" href="src/settings.css">
+  <script defer src="src/boundaries.js"></script>
+  <script defer src="src/settings.js"></script>
+</head>
+<body>
+<main>
+  <header><span class="logo" aria-hidden="true">◒</span> Life Management System</header>
+  <section aria-labelledby="title">
+    <div class="banner">
+      <svg viewBox="0 0 720 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#b7d9eb"/><stop offset="1" stop-color="#ffdfb4"/></linearGradient>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H720V132H0Z"/>
+        <circle cx="462" cy="73" r="40" fill="#fff4ca"/>
+        <path fill="#98b6ba" d="M0 86 Q90 28 180 76 T360 80 T520 83 T720 40 V132 H0Z"/>
+        <path fill="#4e8388" d="M0 76 Q70 61 198 94 T435 92 T614 73 L720 91 V132 H0Z"/>
+        <path fill="#214e59" d="M0 89 Q90 68 218 116 T487 111 T720 82 V132 H0Z"/>
+        <path fill="none" stroke="#214e59" stroke-width="2.4" stroke-linecap="round" d="M310 44q6 0 10 5q4-6 10-6 M340 31q5 0 8 4q3-5 8-5"/>
+      </svg>
+    </div>
+    <form novalidate>
+      <h1 id="title">Межі частин доби</h1>
+      <p>Задайте початок кожної частини доби та час завершення дня.</p>
+      <div class="grid">
+        <label>Початок ранку<input name="morning" type="time" required></label>
+        <label>Початок дня<input name="day" type="time" required></label>
+        <label>Початок вечора<input name="evening" type="time" required></label>
+        <label>Кінець дня<input name="end" type="time" required></label>
+      </div>
+      <div id="timeline" hidden>
+        <div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="legend"><span>Ранок</span><span>День</span><span>Вечір</span></div>
+      </div>
+      <button type="submit">Зберегти налаштування</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <footer>Налаштування зберігаються лише в цьому браузері.</footer>
+</main>
+</body>
+</html>
