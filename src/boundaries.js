@@ -4,19 +4,28 @@ const dayBoundaries = (() => {
   const key = 'lms.dayBoundaries.v1';
   const names = ['Ранок', 'День', 'Вечір', 'Кінець дня'];
 
+  const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+  function validateField(times, i) {
+    const value = times[i];
+    if (typeof value !== 'string' || !TIME_PATTERN.test(value)) {
+      return { message: 'Укажіть час у форматі ГГ:ХХ.', index: i };
+    }
+    // Fixed-width HH:MM strings sort in chronological order within one day.
+    if (i > 0 && value <= times[i - 1]) {
+      return { message: 'Межі мають іти по порядку. Значення поля «' + names[i] +
+        '» має бути пізнішим за ' + times[i - 1] + '.', index: i };
+    }
+    return null;
+  }
+
   function validate(times) {
-    if (!Array.isArray(times) || times.length !== 4) {
+    if (!Array.isArray(times) || times.length !== names.length) {
       return { message: 'Укажіть усі чотири межі.', index: 0 };
     }
     for (let i = 0; i < times.length; i++) {
-      if (typeof times[i] !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(times[i])) {
-        return { message: 'Укажіть час у форматі ГГ:ХХ.', index: i };
-      }
-      // Fixed-width HH:MM strings sort in chronological order within one day.
-      if (i > 0 && times[i] <= times[i - 1]) {
-        return { message: 'Межі мають іти по порядку. Значення поля «' + names[i] +
-          '» має бути пізнішим за ' + times[i - 1] + '.', index: i };
-      }
+      const error = validateField(times, i);
+      if (error) return error;
     }
     return null;
   }
