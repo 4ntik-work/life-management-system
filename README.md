@@ -35,3 +35,7 @@ LMS працює у браузері. Діаграми показують про
 | Варіанти використання (US-001–US-013) | [PNG](docs/diagrams/use_case.png) | [use_case.puml](docs/diagrams/use_case.puml) |
 | Класи планувальника | [PNG](docs/diagrams/class.png) | [class.puml](docs/diagrams/class.puml) |
 | Перехід до наступної задачі (US-007) | [PNG](docs/diagrams/sequence_next_task.png) | [sequence_next_task.puml](docs/diagrams/sequence_next_task.puml) |
+
+## Перевірка змін
+
+Перед злиттям перегляньте результат `Node.js tests` у вкладці Checks.
