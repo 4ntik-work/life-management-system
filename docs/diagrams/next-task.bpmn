@@ -1,0 +1,223 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_LMS" targetNamespace="https://github.com/4ntik-work/life-management-system">
+  <bpmn:collaboration id="Collab">
+    <bpmn:participant id="Pool" processRef="Process" name="Перехід до наступної задачі"/>
+  </bpmn:collaboration>
+  <bpmn:process id="Process" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Person" name="Користувач">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Choose</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="System" name="LMS">
+        <bpmn:flowNodeRef>Save</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Calc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Mark</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Run</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Suggest</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Empty</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Задача активна">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Choose" name="Вказати статус задачі">
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Save" name="Зберегти статус і фактичний час">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Calc" name="Обчислити доступний час">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Mark" name="Оновити позначки задач">
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Split" name="Результат пошуку?" gatewayDirection="Diverging">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Run" name="Запустити першу придатну задачу">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Suggest" name="Запропонувати найкоротшу задачу">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Empty" name="Показати порожній список">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Join" gatewayDirection="Converging">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:incoming>F9</bpmn:incoming>
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="End" name="Вибір завершено">
+      <bpmn:incoming>F11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="Start" targetRef="Choose"/>
+    <bpmn:sequenceFlow id="F1" sourceRef="Choose" targetRef="Save"/>
+    <bpmn:sequenceFlow id="F2" sourceRef="Save" targetRef="Calc"/>
+    <bpmn:sequenceFlow id="F3" sourceRef="Calc" targetRef="Mark"/>
+    <bpmn:sequenceFlow id="F4" sourceRef="Mark" targetRef="Split"/>
+    <bpmn:sequenceFlow id="F5" sourceRef="Split" targetRef="Run" name="Є придатна"/>
+    <bpmn:sequenceFlow id="F6" sourceRef="Split" targetRef="Suggest" name="Є задачі, але жодна не вміщається"/>
+    <bpmn:sequenceFlow id="F7" sourceRef="Split" targetRef="Empty" name="Список порожній"/>
+    <bpmn:sequenceFlow id="F8" sourceRef="Run" targetRef="Join"/>
+    <bpmn:sequenceFlow id="F9" sourceRef="Suggest" targetRef="Join"/>
+    <bpmn:sequenceFlow id="F10" sourceRef="Empty" targetRef="Join"/>
+    <bpmn:sequenceFlow id="F11" sourceRef="Join" targetRef="End"/>
+    <bpmn:textAnnotation id="Note1">
+      <bpmn:text>Доступний час = залишок
+частини доби мінус
+невикористаний резерв.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Note1Link" sourceRef="Calc" targetRef="Note1"/>
+    <bpmn:textAnnotation id="Note2">
+      <bpmn:text>Таймер не запускати.</bpmn:text>
+    </bpmn:textAnnotation>
+    <bpmn:association id="Note2Link" sourceRef="Suggest" targetRef="Note2"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true">
+        <dc:Bounds x="10" y="10" width="1140" height="635"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Person_di" bpmnElement="Person" isHorizontal="true">
+        <dc:Bounds x="45" y="10" width="1105" height="155"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="System_di" bpmnElement="System" isHorizontal="true">
+        <dc:Bounds x="45" y="165" width="1105" height="480"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="112" y="62" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="91" y="109" width="110" height="42"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Choose_di" bpmnElement="Choose">
+        <dc:Bounds x="195" y="38" width="144" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Save_di" bpmnElement="Save">
+        <dc:Bounds x="195" y="351" width="144" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Calc_di" bpmnElement="Calc">
+        <dc:Bounds x="368" y="351" width="144" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Mark_di" bpmnElement="Mark">
+        <dc:Bounds x="540" y="351" width="144" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Split_di" bpmnElement="Split" isMarkerVisible="true">
+        <dc:Bounds x="723" y="368" width="48" height="48"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="628" y="277" width="100" height="46"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Run_di" bpmnElement="Run">
+        <dc:Bounds x="820" y="195" width="162" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Suggest_di" bpmnElement="Suggest">
+        <dc:Bounds x="820" y="351" width="162" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Empty_di" bpmnElement="Empty">
+        <dc:Bounds x="820" y="509" width="162" height="82"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Join_di" bpmnElement="Join" isMarkerVisible="true">
+        <dc:Bounds x="1009" y="368" width="48" height="48"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1093" y="375" width="34" height="34"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1047" y="422" width="110" height="42"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="F0_di" bpmnElement="F0">
+        <di:waypoint x="146" y="79"/>
+        <di:waypoint x="195" y="79"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F1_di" bpmnElement="F1">
+        <di:waypoint x="267" y="120"/>
+        <di:waypoint x="267" y="351"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F2_di" bpmnElement="F2">
+        <di:waypoint x="339" y="392"/>
+        <di:waypoint x="368" y="392"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F3_di" bpmnElement="F3">
+        <di:waypoint x="512" y="392"/>
+        <di:waypoint x="540" y="392"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F4_di" bpmnElement="F4">
+        <di:waypoint x="684" y="392"/>
+        <di:waypoint x="723" y="392"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F5_di" bpmnElement="F5">
+        <di:waypoint x="747" y="368"/>
+        <di:waypoint x="747" y="236"/>
+        <di:waypoint x="820" y="236"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="599" y="196" width="140" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F6_di" bpmnElement="F6">
+        <di:waypoint x="771" y="392"/>
+        <di:waypoint x="820" y="392"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="774" y="304" width="140" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F7_di" bpmnElement="F7">
+        <di:waypoint x="747" y="416"/>
+        <di:waypoint x="747" y="550"/>
+        <di:waypoint x="820" y="550"/>
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="669" y="563" width="140" height="34"/>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F8_di" bpmnElement="F8">
+        <di:waypoint x="982" y="236"/>
+        <di:waypoint x="1033" y="236"/>
+        <di:waypoint x="1033" y="368"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F9_di" bpmnElement="F9">
+        <di:waypoint x="982" y="392"/>
+        <di:waypoint x="1009" y="392"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F10_di" bpmnElement="F10">
+        <di:waypoint x="982" y="550"/>
+        <di:waypoint x="1033" y="550"/>
+        <di:waypoint x="1033" y="416"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="F11_di" bpmnElement="F11">
+        <di:waypoint x="1057" y="392"/>
+        <di:waypoint x="1093" y="392"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note1_di" bpmnElement="Note1">
+        <dc:Bounds x="340" y="202" width="236" height="72"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Note1Link_di" bpmnElement="Note1Link">
+        <di:waypoint x="440" y="274"/>
+        <di:waypoint x="440" y="351"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Note2_di" bpmnElement="Note2">
+        <dc:Bounds x="814" y="463" width="182" height="32"/>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Note2Link_di" bpmnElement="Note2Link">
+        <di:waypoint x="901" y="433"/>
+        <di:waypoint x="901" y="463"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
