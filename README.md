@@ -25,3 +25,13 @@ LMS — вебпланувальник дня для телефона й ПК. �
 
 - [Діаграма BPMN 2.0 для редагування](docs/diagrams/next-task.bpmn)
 - [Переглянути діаграму у форматі PNG](docs/diagrams/next-task.png)
+
+## Architecture
+
+LMS працює у браузері. Діаграми показують проєктну модель клієнтського застосунку та локального збереження даних.
+
+| Діаграма | Зображення | Код PlantUML |
+| --- | --- | --- |
+| Варіанти використання (US-001–US-013) | [PNG](docs/diagrams/use_case.png) | [use_case.puml](docs/diagrams/use_case.puml) |
+| Класи планувальника | [PNG](docs/diagrams/class.png) | [class.puml](docs/diagrams/class.puml) |
+| Перехід до наступної задачі (US-007) | [PNG](docs/diagrams/sequence_next_task.png) | [sequence_next_task.puml](docs/diagrams/sequence_next_task.puml) |

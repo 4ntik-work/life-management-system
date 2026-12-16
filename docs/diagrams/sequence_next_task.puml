@@ -1,0 +1,85 @@
+@startuml
+skinparam dpi 175
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam defaultFontColor #19364E
+skinparam arrowColor #365570
+skinparam arrowFontColor #183C54
+skinparam arrowFontSize 14
+skinparam backgroundColor white
+skinparam roundCorner 10
+skinparam actorBorderColor #214B67
+skinparam actorBackgroundColor #E7F2F9
+skinparam usecaseBorderColor #305673
+skinparam usecaseBackgroundColor #EDF5FB
+skinparam rectangleBorderColor #66829A
+skinparam classBorderColor #325873
+skinparam classBackgroundColor #F4F8FC
+skinparam classHeaderBackgroundColor #DBEAF4
+skinparam classAttributeIconSize 0
+skinparam participantBackgroundColor #E3F2F0
+skinparam participantBorderColor #1F6967
+skinparam sequenceLifeLineBorderColor #406780
+skinparam sequenceLifeLineBackgroundColor #CCE7E3
+hide footbox
+skinparam sequenceMessageAlign center
+skinparam sequenceMessageFontSize 17
+skinparam ParticipantPadding 5
+skinparam BoxPadding 5
+actor "Користувач" as U
+boundary "Екран дня" as UI
+control Planner as P
+participant Timer as T
+participant Task as A
+participant DayPlan as L
+participant DayPart as D
+participant LocalStore as R
+database localStorage as B
+U -> UI : Вибрати\nстатус
+UI -> P : finish(status,\nnow)
+activate P
+P -> T : stop(now)
+activate T
+T --> P : elapsedMs
+deactivate T
+P -> A : close(status, elapsedMs)
+P -> L : currentPart(now)
+L --> P : part
+P -> D : available(now)
+activate D
+D --> P : minutes
+deactivate D
+P -> D : markTasks(minutes)
+D --> P : позначки оновлено
+P -> P : choose(part, minutes)
+alt є придатна задача
+ P -> T : start(task, now)
+ activate T
+ T --> P : таймер запущено
+ deactivate T
+ P -> L : setActive(task.id)
+else черга непорожня, жодна задача не вміщається
+ P -> L : setActive(null)
+ P -> P : обрати найкоротшу
+else черга порожня
+ P -> L : setActive(null)
+end
+P -> R : save(plan)
+activate R
+R -> B : setItem(key,\nJSON)
+alt запис успішний
+ B --> R : записано
+ R --> P : стан збережено
+else помилка запису
+ B --> R : виняток
+ R --> P : збій запису
+end
+deactivate R
+P --> UI : стан таймера,\nпропозиція,\nрезультат запису
+deactivate P
+opt запис не вдався
+ UI -> U : Попередити про\nнезбережені зміни
+end
+UI -> U : Показати план
+@enduml

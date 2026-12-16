@@ -1,0 +1,63 @@
+@startuml
+skinparam dpi 175
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam defaultFontColor #19364E
+skinparam arrowColor #365570
+skinparam arrowFontColor #183C54
+skinparam arrowFontSize 14
+skinparam backgroundColor white
+skinparam roundCorner 10
+skinparam actorBorderColor #214B67
+skinparam actorBackgroundColor #E7F2F9
+skinparam usecaseBorderColor #305673
+skinparam usecaseBackgroundColor #EDF5FB
+skinparam rectangleBorderColor #66829A
+skinparam classBorderColor #325873
+skinparam classBackgroundColor #F4F8FC
+skinparam classHeaderBackgroundColor #DBEAF4
+skinparam classAttributeIconSize 0
+skinparam participantBackgroundColor #E3F2F0
+skinparam participantBorderColor #1F6967
+skinparam sequenceLifeLineBorderColor #406780
+skinparam sequenceLifeLineBackgroundColor #CCE7E3
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 56
+actor "Новий\nкористувач" as New
+actor "Користувач" as U
+actor "Годинник\nпристрою" as Clock
+actor "Сховище\nбраузера" as Store
+rectangle "Life Management System" {
+ usecase "01  Налаштувати\nмежі та резерв" as C1
+ usecase "02  Упорядкувати\nсписок задач" as C2
+ usecase "03  Почати день" as C3
+ usecase "04  Визначити частину\nдоби й доступний час" as C4 #E1F3ED
+ usecase "05  Виконувати задачу\nз таймером" as C5
+ usecase "06  Взяти паузу" as C6 #FFF1D7
+ usecase "07  Повідомити про\nперевищення оцінки" as C7 #FFF1D7
+ usecase "08  Завершити задачу\nй обрати наступну" as C8
+ usecase "09  Перемкнути задачу\nвручну" as C9
+ usecase "10  Завершити день\nі переглянути підсумок" as C10
+ usecase "11  Відновити стан дня" as C11
+ usecase "12  Зберегти стан дня" as C12 #E1F3ED
+}
+New -- C1
+U -- C2
+U -- C3
+U -- C5
+U -- C8
+U -- C9
+U -- C10
+U -- C11
+C3 ..> C4 : <<include>>
+C8 ..> C4 : <<include>>
+C8 ..> C12 : <<include>>
+C5 <.. C6 : <<extend>>
+C5 <.. C7 : <<extend>>
+C4 -- Clock
+C5 -- Clock
+C11 -- Store
+C12 -- Store
+@enduml
