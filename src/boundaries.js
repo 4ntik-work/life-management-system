@@ -9,30 +9,30 @@ const dayBoundaries = (() => {
       return { message: 'Укажіть усі чотири межі.', index: 0 };
     }
     for (let i = 0; i < times.length; i++) {
-      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(times[i])) {
+      if (typeof times[i] !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(times[i])) {
         return { message: 'Укажіть час у форматі ГГ:ХХ.', index: i };
       }
       // Fixed-width HH:MM strings sort in chronological order within one day.
       if (i > 0 && times[i] <= times[i - 1]) {
-        return { message: 'Межі мають іти по порядку. «' + names[i] +
-          '» має починатися пізніше за ' + times[i - 1] + '.', index: i };
+        return { message: 'Межі мають іти по порядку. Значення поля «' + names[i] +
+          '» має бути пізнішим за ' + times[i - 1] + '.', index: i };
       }
     }
     return null;
   }
 
-  function load() {
-    const raw = localStorage.getItem(key);
+  function load(storage = localStorage) {
+    const raw = storage.getItem(key);
     if (raw === null) return null;
     const times = JSON.parse(raw);
     if (validate(times)) throw new Error('Некоректні межі');
     return times;
   }
 
-  function save(times) {
+  function save(times, storage = localStorage) {
     const error = validate(times);
     if (error) return error;
-    localStorage.setItem(key, JSON.stringify(times));
+    storage.setItem(key, JSON.stringify(times));
     return null;
   }
 
