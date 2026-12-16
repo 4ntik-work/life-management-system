@@ -5,27 +5,40 @@ const fields = [...form.querySelectorAll('input')];
 const statusBox = document.querySelector('#status');
 const timeline = document.querySelector('#timeline');
 
+const bars = timeline.querySelectorAll('i');
+const labels = timeline.querySelectorAll('span');
+const periods = ['Ранок', 'День', 'Вечір'];
+const MINUTES_PER_HOUR = 60;
+
 function notify(text, error = false) {
   statusBox.classList.toggle('error', error);
   statusBox.textContent = text;
 }
 
+function readTimes() {
+  return fields.map(input => input.value);
+}
+
+function toMinutes(time) {
+  const [hours, minutes] = time.split(':').map(Number);
+  return hours * MINUTES_PER_HOUR + minutes;
+}
+
+function formatDuration(duration) {
+  const hours = Math.floor(duration / MINUTES_PER_HOUR);
+  const minutes = duration % MINUTES_PER_HOUR;
+  return (hours ? hours + ' год ' : '') + (minutes ? minutes + ' хв' : '');
+}
+
 function preview() {
-  const times = fields.map(input => input.value);
+  const times = readTimes();
   timeline.hidden = Boolean(dayBoundaries.validate(times));
   if (timeline.hidden) return;
-  const minutes = times.map(time => {
-    const [h, m] = time.split(':').map(Number);
-    return h * 60 + m;
-  });
-  timeline.querySelectorAll('i').forEach((bar, i) => {
+  const minutes = times.map(toMinutes);
+  bars.forEach((bar, i) => {
     const duration = minutes[i + 1] - minutes[i];
     bar.style.flexGrow = duration;
-    const h = Math.floor(duration / 60);
-    const m = duration % 60;
-    const label = ['Ранок', 'День', 'Вечір'][i];
-    timeline.querySelectorAll('span')[i].textContent =
-      label + ' · ' + (h ? h + ' год ' : '') + (m ? m + ' хв' : '');
+    labels[i].textContent = periods[i] + ' · ' + formatDuration(duration);
   });
 }
 
@@ -38,7 +51,7 @@ form.addEventListener('input', () => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   try {
-    const error = dayBoundaries.save(fields.map(input => input.value));
+    const error = dayBoundaries.save(readTimes());
     if (error) {
       const input = fields[error.index];
       input.setAttribute('aria-invalid', 'true');
