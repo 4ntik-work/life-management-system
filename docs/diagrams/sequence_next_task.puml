@@ -53,7 +53,7 @@ deactivate D
 P -> D : markTasks(minutes)
 D --> P : позначки оновлено
 P -> P : choose(part, minutes)
-alt є придатна задача
+alt знайдено першу за пріоритетом задачу, що вміщається
  P -> T : start(task, now)
  activate T
  T --> P : таймер запущено
@@ -61,7 +61,7 @@ alt є придатна задача
  P -> L : setActive(task.id)
 else черга непорожня, жодна задача не вміщається
  P -> L : setActive(null)
- P -> P : обрати найкоротшу
+ P -> P : запропонувати першу в черзі\nза пріоритетом
 else черга порожня
  P -> L : setActive(null)
 end

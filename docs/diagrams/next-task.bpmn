@@ -46,11 +46,11 @@
       <bpmn:outgoing>F6</bpmn:outgoing>
       <bpmn:outgoing>F7</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="Run" name="Запустити першу придатну задачу">
+    <bpmn:serviceTask id="Run" name="Запустити першу задачу, що вміщається">
       <bpmn:incoming>F5</bpmn:incoming>
       <bpmn:outgoing>F8</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="Suggest" name="Запропонувати найкоротшу задачу">
+    <bpmn:serviceTask id="Suggest" name="Запропонувати найпріоритетнішу задачу">
       <bpmn:incoming>F6</bpmn:incoming>
       <bpmn:outgoing>F9</bpmn:outgoing>
     </bpmn:serviceTask>
